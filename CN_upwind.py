@@ -13,6 +13,9 @@ def flux_bracket(n, k, dlnk, eta1, eta2):
     N = np.trapezoid(n, k) 
     s = spectral_slope(k, n, dlnk)
 
+    omega = k**0.5
+    domegadk = 0.5 * (k**(-0.5))
+
     flux = - (N**3) * (eta1 *s + eta2 * (s**2) )
     return flux
 
