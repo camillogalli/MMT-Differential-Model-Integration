@@ -37,7 +37,7 @@ def limiter(r):
     return minmod
 
 def limited_flux(u):
-    r = smoothness_ratio(u, eps=1e-12)
+    r = smoothness_ratio(u, eps=1e-13)
     phi = limiter(r)
 
     F = u[:-1] + 0.5 * phi[:-1] * (u[1:] - u[:-1])
@@ -64,7 +64,7 @@ def cn_upwind_step(n, k, dlnk, n_iter, dt, n_left_fix, eta1, eta2, tol = 1e-10):
         div_new = flux_divergence(F_new, dlnk, k)
 
         n_candidate = n + (dt / 2) * (div_old + div_new)
-        n_candidate = apply_bc(n_candidate, k, n_left_fix, buf_left=6, buf_right=6, fit_points=4)
+        n_candidate = apply_bc(n_candidate, k, n_left_fix, buf_left=6, buf_right=15, fit_points=4)
 
         if np.max(np.abs(n_candidate - n_next)) < tol:
             n_next = n_candidate
