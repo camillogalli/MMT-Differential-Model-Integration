@@ -28,7 +28,7 @@ print("\n")
 print("************************* Starting the simulation ************************* ")
 
 ts, ns = integrate_chunked(
-    rhs_correct, n_k, (0.0, 1e-6), dt_chunk=1e-8,
+    rhs_correct, n_k, (0.0, 1.0), dt_chunk=1e-8,
     apply_bc_func=apply_bc,
     bc_args=(k, n_left_fix, 6, 15, 20),
     rhs_args=(k, n_left_fix, dlnk, eta1, eta2),
@@ -38,7 +38,7 @@ ts, ns = integrate_chunked(
 print(".............. Simulation ongoing ..............")
 
 tsg, nsg = integrate_chunked(
-    rhs_correct, n_k_gaus, (0.0, 1.0), dt_chunk=1e-7,
+    rhs_correct, n_k_gaus, (0.0, 1.0), dt_chunk=1e-8,
     apply_bc_func=apply_bc,
     bc_args=(k, n_left_fix_g, 6, 90, 4),
     rhs_args=(k, n_left_fix_g, dlnk, eta1, eta2),
