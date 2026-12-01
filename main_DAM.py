@@ -10,18 +10,18 @@ k, dlnk = k_space(1e-3, 1, 500)
 k0 = k[135] 
 eps = 1e-4
 
-n_k = initial_condition(1.0, k, -1/6) 
-n_k_gaus = initial_condition_gaussian(1.0*k[0]**(1/6), k, k0, 0.4, 0.3, -1/3)
+n_k = initial_condition(1.0*k[0]**(1/5), k, -1/5) 
+n_k_gaus = initial_condition_gaussian(1.0*k[0]**(1/3), k, k0, 0.4, 0.3, -1/3)
 
 n_left_fix = n_k[:6].copy() 
 n_left_fix_g = n_k_gaus[:6].copy()
 
-#-----------------------------SOLVE_IVP METHOD ---------------------------------#
-
 print("\n")
 print("************************* Starting the simulation ************************* ")
 
-t_eval = np.linspace(0.0, 1.0, 10001)
+#-----------------------------SOLVE_IVP METHOD ---------------------------------#
+
+t_eval = np.linspace(0.0, 1.0, 1000001)
 
 ns_ivp = solve_ivp(rhs_correct, (0, t_eval[-1]), n_k, args=(k, n_left_fix, dlnk, eta1, eta2),
                  method="BDF", t_eval=t_eval, rtol=1e-6, atol=1e-10)
@@ -33,7 +33,7 @@ plot_results(ns_ivp.t, ns_ivp.y.T, n_snap = 7, k = k, save_path = "outputs_DAM/D
 print(".............. Simulation ongoing ..............")
 
 ts, ns = integrate_chunked(
-    rhs_correct, n_k, (0.0, 1.0), dt_chunk=1e-6,
+    rhs_correct, n_k, (0.0, 1.0), dt_chunk=1e-4,
     apply_bc_func=apply_bc,
     bc_args=(k, n_left_fix, 6, 15, 20),
     rhs_args=(k, n_left_fix, dlnk, eta1, eta2),
@@ -45,7 +45,7 @@ plot_results(ts, ns, n_snap = 7, k = k, save_path = "outputs_DAM/DAM_results.png
 print(".............. Simulation ongoing ..............")
 
 tsg, nsg = integrate_chunked(
-    rhs_correct, n_k_gaus, (0.0, 1.0), dt_chunk=1e-6,
+    rhs_correct, n_k_gaus, (0.0, 1.0), dt_chunk=1e-5,
     apply_bc_func=apply_bc,
     bc_args=(k, n_left_fix_g, 6, 90, 4),
     rhs_args=(k, n_left_fix_g, dlnk, eta1, eta2),
