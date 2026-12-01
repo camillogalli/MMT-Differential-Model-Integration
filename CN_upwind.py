@@ -1,5 +1,5 @@
 import numpy as np
-from DAM import dndk_upwind, d2ndk2_center, apply_bc
+from DAM import dndk_upwind, apply_bc
 
 def spectral_slope(k, n, dlnk):
 
@@ -28,7 +28,7 @@ def smoothness_ratio(u, eps=1e-12):
     den = u[2:] - u[1:-1]
 
     safe_den = np.where(np.abs(den) < eps, eps * np.sign(den) + (den == 0) * eps, den)
-    r[1:-1] = num / safe_den
+    r[1:-1] = num / safe_den      #se no dà problemi...
     return r
 
 def limiter(r):
@@ -48,9 +48,11 @@ def flux_divergence(F, dlnk, k):
 
     div = np.zeros(len(F) + 1)
     div[1:-1] = ((F[1:] - F[:-1])/dlnk)/k[1:-1]
+
     return div
 
 def cn_upwind_step(n, k, dlnk, n_iter, dt, n_left_fix, eta1, eta2, tol = 1e-10):
+
     n = apply_bc(n, k, n_left_fix, buf_left=6, buf_right=6, fit_points=4)
     Phi_old = flux_bracket(n, k, dlnk, eta1, eta2)
     F_old = limited_flux(Phi_old)
@@ -88,7 +90,7 @@ def integrate_cn_upwind( n0, t_span, dt, k, n_left_fix, dlnk , eta1, eta2, n_ite
         n = cn_upwind_step(n , k, dlnk, n_iter, dt, n_left_fix, eta1, eta2)
         t += dt
 
-        if (i+1)%save_step == 0:
+        if (i+1)%save_step == 0:        #se no riempie la memoria
             
             ts.append(t)
             ns.append(n.copy())

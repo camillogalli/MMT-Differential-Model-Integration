@@ -1,7 +1,6 @@
 from CN_upwind import integrate_cn_upwind
 import numpy as np
-from DAM import (integrate, plot_results, k_space, initial_condition, rhs, integrate_chunked, apply_bc, initial_condition_gaussian, rhs_action,
-                rhs_correct)
+from DAM import ( plot_results, k_space, initial_condition )
 
 eta1 = 216
 eta2 = 162
