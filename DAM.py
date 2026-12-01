@@ -175,8 +175,8 @@ def integrate_chunked(rhs, n0, t_span, dt_chunk, apply_bc_func, bc_args, rhs_arg
 def plot_results(ts, ns, n_snap, k, save_path = None, show = True):
 
     n_snapshots = n_snap
-    n_kz = initial_condition(1.0*k[0]**(1/6), k, -5/6)
-    n_kz_a = initial_condition(1, k, -2/3)
+    n_kz = initial_condition(1.0*k[0]**(1/6), k, -1/3)
+    n_kz_a = initial_condition(1, k, -1/6)
     
     idx = np.linspace(0, len(ts) - 1, n_snapshots).astype(int)
     colors = plt.cm.viridis(np.linspace(0, 1, n_snapshots))
