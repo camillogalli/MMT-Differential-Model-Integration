@@ -96,7 +96,7 @@ def rhs_correct(t, n, k, n_left_fix, dlnk , eta1, eta2):
         eta2 * ( 2*(k/(n**2))*(dndk**2) - 2*((k**2)/(n**3))*(dndk**3) + 2*((k/n)**2)*dndk*d2ndk2 )
         )
     
-    dndt = omega_k * dndt_action + (N**3) * domega_dk * Phi
+    dndt = omega_k * dndt_action + (N**3)* domega_dk * Phi
     dndt[:6] = 0.0
     dndt[-6:] = 0.0
 
