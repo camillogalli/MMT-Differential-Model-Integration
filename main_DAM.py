@@ -7,11 +7,10 @@ eta1 = 216
 eta2 = 162
 
 k, dlnk = k_space(1e-3, 1, 100)
-k0 = k[15] 
-eps = 1e-4
+k0 = k[30] 
 
 n_k = initial_condition(1.0*k[0]**(2/3), k, -2/3) 
-n_k_gaus = initial_condition_gaussian(1.0*k[0]**(5/6), k, k0, 0.4, 0.3, -5/6)
+n_k_gaus = initial_condition_gaussian(1.0*k[0]**(5/6), k, k0, 0.4, 0.5, -5/6)
 
 n_left_fix = n_k[:6].copy() 
 n_left_fix_g = n_k_gaus[:6].copy()
@@ -57,7 +56,7 @@ print("errore relativo sull'ultimo esponente di power law: ", np.abs(p_final + 5
 print(".............. Simulation ongoing ..............")
 
 tsg, nsg = integrate_chunked(
-    rhs_correct, n_k_gaus, (0.0, 40.0), dt_chunk=1e-2,
+    rhs_correct, n_k_gaus, (0.0, 40.0), dt_chunk=1e-3,
     apply_bc_func=apply_bc,
     bc_args=(k, n_left_fix_g, 6, 15, 4),
     rhs_args=(k, n_left_fix_g, dlnk, eta1, eta2),
